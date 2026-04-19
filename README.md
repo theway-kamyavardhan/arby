@@ -1,16 +1,16 @@
 # ArbRadar - Binance vs Delta Funding Monitor
 
-ArbRadar is a monitor-first funding spread dashboard for `Binance`, `Delta Exchange India`, and `CoinDCX`. It tracks live funding differences, ranks opportunities, stores short-term history, and sends Telegram alerts when high-quality spreads enter or exit the qualified alert set.
+ArbRadar is a monitor-first funding spread dashboard and execution engine for `Binance`, `Delta Exchange India`, `CoinDCX`, and `CoinSwitch`. It tracks live funding differences, ranks opportunities, stores short-term history, plans trades, executes live or paper trades, and sends Telegram alerts when high-quality spreads enter or exit the qualified alert set.
 
 ## Current Phase
 
-We are in `Phase 4 - Monitor Operations`.
+We are in `Phase 5 - Live Execution & Trading`.
 
-This build is for monitoring and alerting only:
+This build includes both monitoring and a live/paper trading engine:
 
-- live Binance and Delta public market-data ingestion
-- live CoinDCX public market-data ingestion
-- funding-spread ranking
+- live Binance, Delta, CoinDCX, and CoinSwitch public market-data ingestion
+- funding-spread ranking and execution planning
+- simulated paper trading and live entry/exit engine
 - exchange health and runtime metrics
 - history persistence in SQLite
 - dark dashboard with watchlists, overview modal, funding leaders, funding settlement board, trends, mobile mode, and CSV export
@@ -168,6 +168,11 @@ Useful API checks:
 - `GET /api/exchanges/funding-settlements`
 - `GET /api/exchanges/funding-trends`
 - `GET /api/opportunities/{canonical_symbol}/history`
+- `GET /api/opportunities/{canonical_symbol}/execution-plan`
+- `POST /api/trade/sessions`
+- `POST /api/trade/verify-credentials`
+- `GET /api/trade/sessions/{session_id}`
+- `POST /api/trade/sessions/{session_id}/cancel`
 - `GET /api/telegram/status`
 - `GET /api/telegram/preview`
 - `GET /api/telegram/daily-summary-preview`
@@ -373,7 +378,7 @@ For production, replace `127.0.0.1:8000` with your Railway domain.
 - `Binance`: public market data only, no API key needed for this monitor
 - `Delta Exchange India`: public market data only, no API key needed for this monitor
 - `CoinDCX`: public market data only, no API key needed for this monitor
-- `CoinSwitch`: still excluded from the public monitor build because the futures feed needs signed access
+- `CoinSwitch`: integrated and supported, requires API key and secret for live trading and monitoring access
 
 ## References
 
