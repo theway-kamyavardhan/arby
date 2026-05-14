@@ -1,0 +1,7 @@
+# Force LF line endings for shell scripts (Railway runs Linux)
+*.sh text eol=lf
+*.toml text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+*.json text eol=lf
